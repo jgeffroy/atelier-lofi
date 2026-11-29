@@ -33,6 +33,7 @@ jobs:
             build/RetroDeck2_artefacts/Release/VST3/
             build/VinylSim_artefacts/Release/VST3/
             build/SampleGrade2_artefacts/Release/VST3/
+            build/SnapShape_artefacts/Release/VST3/
 
   build-windows:
     runs-on: windows-latest
@@ -58,3 +59,4 @@ jobs:
             build/RetroDeck2_artefacts/Release/VST3/
             build/VinylSim_artefacts/Release/VST3/
             build/SampleGrade2_artefacts/Release/VST3/
+            build/SnapShape_artefacts/Release/VST3/

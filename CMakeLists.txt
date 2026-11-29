@@ -142,3 +142,25 @@ target_compile_definitions(SampleGrade2 PUBLIC JUCE_WEB_BROWSER=0 JUCE_USE_CURL=
 target_link_libraries(SampleGrade2
     PRIVATE juce::juce_audio_utils
     PUBLIC juce::juce_recommended_config_flags juce::juce_recommended_lto_flags juce::juce_recommended_warning_flags)
+
+# ---------------------------------------------------------------------------
+# SnapShape: differential-envelope transient shaper (multiband, look-ahead, sidechain)
+# ---------------------------------------------------------------------------
+juce_add_plugin(SnapShape
+    COMPANY_NAME "AtelierDSP"
+    PLUGIN_MANUFACTURER_CODE Atdp
+    PLUGIN_CODE Snps
+    FORMATS VST3
+    PRODUCT_NAME "SnapShape"
+    IS_SYNTH FALSE
+    NEEDS_MIDI_INPUT FALSE
+    NEEDS_MIDI_OUTPUT FALSE
+    EDITOR_WANTS_KEYBOARD_FOCUS FALSE
+    VST3_CATEGORIES "Fx" "Dynamics"
+)
+
+target_sources(SnapShape PRIVATE Source/SnapShape/SnapProcessor.cpp Source/SnapShape/SnapEditor.cpp)
+target_compile_definitions(SnapShape PUBLIC JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 JUCE_VST3_CAN_REPLACE_VST2=0)
+target_link_libraries(SnapShape
+    PRIVATE juce::juce_audio_utils
+    PUBLIC juce::juce_recommended_config_flags juce::juce_recommended_lto_flags juce::juce_recommended_warning_flags)
