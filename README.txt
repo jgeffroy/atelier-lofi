@@ -5,13 +5,17 @@ AtelierDSP Lo-Fi : 4 plugins VST3 originaux, dans un dépôt séparé des 3 prem
   - SampleGrade : grades d'échantillonnage d'un sampler de phrases de la fin des années 90
                   (Hi-Fi 31,25 kHz, Standard/Long 15,63 kHz, Lo-Fi 1 7,81 kHz, Lo-Fi 2 3,91 kHz)
   - WowLab      : pleurage et scintillement (wow & flutter) avec couleur bande, aléatoire, synchro tempo, mode HQ
+  - SampleGrade 2 : grades de sampler calés sur des mesures de vraies machines (sweeps, paliers, salves, bruit, drum breaks).
+                  A = SP-202 (Hi-Fi 31,25 k, Standard 15,63 k, Lo-Fi 1 7,81 k, Lo-Fi 2 3,91 k), B = SP-303 (Standard 44,1 k,
+                  Long 22,05 k, Lo-Fi 11,025 k). Ecrêtage d'entrée asymétrique, filtre anti-repliement elliptique, codec ADPCM,
+                  restitution par blocage sans filtre de lissage (images). Tous les étages réglables. S'installe à côté de SampleGrade.
   - VinylSim    : simulateur de vinyle centré sur la brillance : résonance électrique de la cellule (bobine + charge R/C),
                   résonance de la pointe, distorsion de lecture paire ("Sheen", modèle géométrique de la pointe sphérique),
                   limiteur d'aigus de gravure, EQ elliptique, voile, surface. Plages x1/x2/x4/x8 sur brillance, sheen,
                   limiteur, voile et surface. Latence fixe d'environ 7,5 ms (compensée par le DAW).
 
 Compilation : poussez ce dossier sur un nouveau dépôt GitHub ; l'onglet Actions produit l'artefact AtelierLoFi-macOS.
-Installation macOS (14.4 ou plus) : copiez uniquement RetroDeck.vst3, "RetroDeck 2.vst3", SampleGrade.vst3, WowLab.vst3 et VinylSim.vst3 dans ~/Library/Audio/Plug-Ins/VST3/,
+Installation macOS (14.4 ou plus) : copiez uniquement RetroDeck.vst3, "RetroDeck 2.vst3", SampleGrade.vst3, WowLab.vst3, VinylSim.vst3 et "SampleGrade 2.vst3" dans ~/Library/Audio/Plug-Ins/VST3/,
 puis pour chacun : xattr -dr com.apple.quarantine <bundle> ; codesign --force --deep -s - <bundle>
 Presets utilisateur : ~/Documents/AtelierDSP/RetroDeck et ~/Documents/AtelierDSP/SampleGrade
 Tests du moteur (Linux/macOS) : g++ -std=c++17 -O2 -ISource tests/test_retro.cpp -o tr && ./tr
