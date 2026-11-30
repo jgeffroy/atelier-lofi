@@ -164,3 +164,25 @@ target_compile_definitions(SnapShape PUBLIC JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 J
 target_link_libraries(SnapShape
     PRIVATE juce::juce_audio_utils
     PUBLIC juce::juce_recommended_config_flags juce::juce_recommended_lto_flags juce::juce_recommended_warning_flags)
+
+# ---------------------------------------------------------------------------
+# FlipFX: performance multi-effect (pads, MIDI notes, step sequencer)
+# ---------------------------------------------------------------------------
+juce_add_plugin(FlipFX
+    COMPANY_NAME "AtelierDSP"
+    PLUGIN_MANUFACTURER_CODE Atdp
+    PLUGIN_CODE Flpx
+    FORMATS VST3
+    PRODUCT_NAME "FlipFX"
+    IS_SYNTH FALSE
+    NEEDS_MIDI_INPUT TRUE
+    NEEDS_MIDI_OUTPUT FALSE
+    EDITOR_WANTS_KEYBOARD_FOCUS FALSE
+    VST3_CATEGORIES "Fx"
+)
+
+target_sources(FlipFX PRIVATE Source/FlipFX/FlipProcessor.cpp Source/FlipFX/FlipEditor.cpp)
+target_compile_definitions(FlipFX PUBLIC JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 JUCE_VST3_CAN_REPLACE_VST2=0 JUCE_VST3_EMULATE_MIDI_CC_WITH_PARAMETERS=0)
+target_link_libraries(FlipFX
+    PRIVATE juce::juce_audio_utils
+    PUBLIC juce::juce_recommended_config_flags juce::juce_recommended_lto_flags juce::juce_recommended_warning_flags)

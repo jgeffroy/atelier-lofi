@@ -34,6 +34,7 @@ jobs:
             build/VinylSim_artefacts/Release/VST3/
             build/SampleGrade2_artefacts/Release/VST3/
             build/SnapShape_artefacts/Release/VST3/
+            build/FlipFX_artefacts/Release/VST3/
 
   build-windows:
     runs-on: windows-latest
@@ -60,3 +61,4 @@ jobs:
             build/VinylSim_artefacts/Release/VST3/
             build/SampleGrade2_artefacts/Release/VST3/
             build/SnapShape_artefacts/Release/VST3/
+            build/FlipFX_artefacts/Release/VST3/

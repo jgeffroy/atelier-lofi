@@ -13,13 +13,17 @@ AtelierDSP Lo-Fi : 4 plugins VST3 originaux, dans un dépôt séparé des 3 prem
                   (jusqu'à environ +-40 dB), 1 à 3 bandes avec réglages par bande et Band Link, look-ahead, maintien de crête
                   anti-distorsion sur les basses, filtres de détection et sidechain externe, saturation et égalisation du
                   transitoire et du sustain, écoute Transient / Sustain / Delta / Detector, soft clipper, affichage du gain.
+  - FlipFX      : multi-effet de performance sur tampon glissant : Reverse, Tape Stop (+ redémarrage), Stutter, Halftime,
+                  Scratch, Spinback, Gate, balayage de filtre, Crush, Echo Throw. Déclenchement par pads (automatisables,
+                  Maj+clic pour verrouiller), notes MIDI (C1 à A1) et séquenceur 8/16/32 pas par effet synchronisé au tempo,
+                  quantification des déclenchements, dry/wet interne.
   - VinylSim    : simulateur de vinyle centré sur la brillance : résonance électrique de la cellule (bobine + charge R/C),
                   résonance de la pointe, distorsion de lecture paire ("Sheen", modèle géométrique de la pointe sphérique),
                   limiteur d'aigus de gravure, EQ elliptique, voile, surface. Plages x1/x2/x4/x8 sur brillance, sheen,
                   limiteur, voile et surface. Latence fixe d'environ 7,5 ms (compensée par le DAW).
 
 Compilation : poussez ce dossier sur un nouveau dépôt GitHub ; l'onglet Actions produit l'artefact AtelierLoFi-macOS.
-Installation macOS (14.4 ou plus) : copiez uniquement RetroDeck.vst3, "RetroDeck 2.vst3", SampleGrade.vst3, WowLab.vst3, VinylSim.vst3, "SampleGrade 2.vst3" et SnapShape.vst3 dans ~/Library/Audio/Plug-Ins/VST3/,
+Installation macOS (14.4 ou plus) : copiez uniquement RetroDeck.vst3, "RetroDeck 2.vst3", SampleGrade.vst3, WowLab.vst3, VinylSim.vst3, "SampleGrade 2.vst3", SnapShape.vst3 et FlipFX.vst3 dans ~/Library/Audio/Plug-Ins/VST3/,
 puis pour chacun : xattr -dr com.apple.quarantine <bundle> ; codesign --force --deep -s - <bundle>
 Presets utilisateur : ~/Documents/AtelierDSP/RetroDeck et ~/Documents/AtelierDSP/SampleGrade
 Tests du moteur (Linux/macOS) : g++ -std=c++17 -O2 -ISource tests/test_retro.cpp -o tr && ./tr
